@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "render": "node render.mjs",
-    "render:check": "node render.mjs --check-only"
+    "render:check": "node check.mjs"
   },
   "dependencies": {
     "playwright": "^1.49.1"
