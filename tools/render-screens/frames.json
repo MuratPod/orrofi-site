@@ -1,6 +1,10 @@
 {
   "prototypeUrl": "https://muratpod.github.io/orrofi-proto/",
-  "viewport": { "width": 430, "height": 932 },
+  "appIconUrl": "https://muratpod.github.io/orrofi-preview/icons/ios/AppIcon-60.png",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
   "deviceScaleFactor": 2,
   "defaultFlags": {
     "session": true,
@@ -23,8 +27,17 @@
     "\\[TELÉFONO GRATUITO\\]",
     "GhoFi",
     "#E8FF2A",
-    "#D4F200"
+    "#D4F200",
+    "Carrer de Mar",
+    "aislad",
+    "servidores",
+    "separada",
+    "copia cifrada",
+    "instantánea de tu red"
   ],
+  "literalReplacements": {
+    "Carrer de Mar 12": "Calle Ejemplo 1"
+  },
   "placeholderSanitize": {
     "legalBlockSelector": ".b-dp",
     "legalBlockText": "Consulta nuestra política de privacidad en la app.",
@@ -38,7 +51,23 @@
       "[PRINCIPALES SERVICIOS: p. ej. facturas y app accesibles, atención por texto, tarifas especiales]. Más detalles en [ENLACE].": "Servicios de accesibilidad y atención disponibles en la app.",
       "[MAIN SERVICES]. More details at [LINK].": "Servicios de accesibilidad y atención disponibles en la app.",
       "[ENLACE]": "Ver condiciones",
-      "[LINK]": "Ver condiciones"
+      "[LINK]": "Ver condiciones",
+      "Carrer de Mar 12": "Calle Ejemplo 1"
+    },
+    "orderMovilReplacements": {
+      "[RESPONSABLE]": "",
+      "[DIRECCIÓN]": "",
+      "[EMAIL]": "",
+      "[TELÉFONO]": "",
+      "[CONTACTO RECLAMACIONES]": "atención en la app",
+      "[SMS INCLUIDOS]": "SMS incluidos",
+      "[LÍMITE ROAMING UE]": "10",
+      "[QUÉ PASA: velocidad reducida a X / X € por bono de Y GB]": "velocidad reducida al agotar datos",
+      "[PRECIOS]": "tarifas en la app",
+      "[ENLACE TARIFAS]": "la app",
+      "[REMEDIOS SEGÚN CONTRATO: p. ej. resolución sin coste / compensación]": "resolución sin coste o compensación según contrato",
+      "[PRINCIPALES SERVICIOS: p. ej. facturas y app accesibles, atención por texto, tarifas especiales]. Más detalles en [ENLACE].": "Facturas y app accesibles, atención por texto y tarifas especiales. Más detalles en la app.",
+      "[RUTA AJUSTES]": "Ajustes"
     }
   },
   "frames": [
@@ -48,7 +77,10 @@
       "function": "login",
       "titleEs": "Código SMS",
       "descRu": "Ввод шестизначного SMS-кода для входа в приложение.",
-      "flags": { "session": false, "firstLogin": true },
+      "flags": {
+        "session": false,
+        "firstLogin": true
+      },
       "waitMs": 800
     },
     {
@@ -57,7 +89,9 @@
       "function": "login",
       "titleEs": "Código incorrecto",
       "descRu": "Ошибка неверного кода с подсказкой об оставшихся попытках.",
-      "flags": { "session": false }
+      "flags": {
+        "session": false
+      }
     },
     {
       "file": "login-3-loginexp.png",
@@ -65,15 +99,9 @@
       "function": "login",
       "titleEs": "Código caducado",
       "descRu": "Сообщение о просроченном SMS-коде и кнопка повторной отправки.",
-      "flags": { "session": false }
-    },
-    {
-      "file": "login-4-sh-nocode.png",
-      "screenId": "sh-nocode",
-      "function": "login",
-      "titleEs": "¿No recibes el código?",
-      "descRu": "Подсказки, если SMS с кодом не приходит.",
-      "flags": { "session": false }
+      "flags": {
+        "session": false
+      }
     },
     {
       "file": "login-5-onb.png",
@@ -81,7 +109,9 @@
       "function": "login",
       "titleEs": "Cliente nuevo · cobertura",
       "descRu": "Онбординг нового клиента: проверка адреса и доступная связь.",
-      "flags": { "session": false }
+      "flags": {
+        "session": false
+      }
     },
     {
       "file": "login-6-onbnone.png",
@@ -89,7 +119,9 @@
       "function": "login",
       "titleEs": "Sin cobertura",
       "descRu": "Адрес пока вне зоны покрытия — можно оставить заявку.",
-      "flags": { "session": false }
+      "flags": {
+        "session": false
+      }
     },
     {
       "file": "login-7-onb2.png",
@@ -97,16 +129,10 @@
       "function": "login",
       "titleEs": "Solicitud de alta",
       "descRu": "Форма заявки на подключение с согласиями.",
-      "flags": { "session": false },
+      "flags": {
+        "session": false
+      },
       "sanitizePlaceholders": true
-    },
-    {
-      "file": "login-8-onb3.png",
-      "screenId": "onb3",
-      "function": "login",
-      "titleEs": "Solicitud enviada",
-      "descRu": "Подтверждение отправки заявки и контакт с менеджером.",
-      "flags": { "session": false }
     },
     {
       "file": "servicios-1-radio.png",
@@ -128,7 +154,9 @@
       "function": "servicios",
       "titleEs": "Contratar línea móvil",
       "descRu": "Оформление мобильной линии с резюме договора и согласиями.",
-      "sanitizePlaceholders": true
+      "sanitizePlaceholders": "orderMovil",
+      "hideTabs": true,
+      "scrollY": 0
     },
     {
       "file": "servicios-3-order-movil-ok.png",
@@ -143,7 +171,11 @@
       "function": "servicios",
       "titleEs": "PIN y PUK",
       "descRu": "Показ PIN/PUK после подтверждения Face ID (демо-данные).",
-      "preActions": [{ "click": "[data-reveal='pp']" }],
+      "preActions": [
+        {
+          "click": "[data-reveal='pp']"
+        }
+      ],
       "waitMs": 400
     },
     {
@@ -232,25 +264,12 @@
       "waitMs": 500
     },
     {
-      "file": "familia-2-cotejo.png",
-      "screenId": "fam-14a",
-      "function": "familia",
-      "titleEs": "Código de verificación",
-      "descRu": "Сверка шестизначного кода между двумя телефонами."
-    },
-    {
       "file": "export-datos.png",
       "screenId": "sh-export",
       "function": "export-datos",
       "titleEs": "Descargar mis datos",
-      "descRu": "Запрос выгрузки персональных данных на e-mail."
-    },
-    {
-      "file": "privacidad-red-1-borrado-solicitud.png",
-      "screenId": "del-16a",
-      "function": "privacidad-red",
-      "titleEs": "¿Borrar los datos de Mi red?",
-      "descRu": "Запрос на удаление данных «Mi red» с пояснением сроков."
+      "descRu": "Запрос выгрузки персональных данных на e-mail.",
+      "sanitizePlaceholders": true
     },
     {
       "file": "privacidad-red-2-borrado-faceid.png",
@@ -260,13 +279,6 @@
       "descRu": "Подтверждение отмены удаления через Face ID."
     },
     {
-      "file": "privacidad-red-3-borrado-aviso.png",
-      "screenId": "del-16d",
-      "function": "privacidad-red",
-      "titleEs": "Aviso de borrado",
-      "descRu": "Push-уведомление о запланированном удалении данных сети."
-    },
-    {
       "file": "privacidad-red-4-borrado-cancelado.png",
       "screenId": "del-16g",
       "function": "privacidad-red",
@@ -274,18 +286,16 @@
       "descRu": "Результат отмены удаления данных Mi red."
     },
     {
-      "file": "privacidad-red-5-restablecer-solicitud.png",
-      "screenId": "rst-17a",
-      "function": "privacidad-red",
-      "titleEs": "Restablecer Mi red",
-      "descRu": "Запрос сброса домашней сети с отложенным выполнением."
-    },
-    {
       "file": "privacidad-red-6-restablecer-faceid.png",
       "screenId": "rst-sh-bio-c",
       "function": "privacidad-red",
       "titleEs": "Face ID · restablecer",
-      "descRu": "Подтверждение Face ID перед сбросом Mi red."
+      "descRu": "Подтверждение Face ID перед сбросом Mi red.",
+      "preActions": [
+        {
+          "setup": "rst-reset-faceid"
+        }
+      ]
     },
     {
       "file": "privacidad-red-7-restablecer-programado.png",
@@ -293,7 +303,9 @@
       "function": "privacidad-red",
       "titleEs": "Restablecimiento programado",
       "descRu": "Сброс запланирован; можно отменить до даты выполнения.",
-      "flags": { "resetActive": true }
+      "flags": {
+        "resetActive": true
+      }
     },
     {
       "file": "privacidad-red-8-restablecer-aviso.png",
@@ -359,28 +371,616 @@
       "descRu": "Включение или отключение Face ID для входа."
     },
     {
-      "file": "extras-sh-logout.png",
-      "screenId": "sh-logout",
-      "function": "extras",
-      "titleEs": "Cerrar sesión",
-      "descRu": "Подтверждение выхода из аккаунта."
+      "file": "net-0a.png",
+      "screenId": "net-0a",
+      "function": "site-mi-red",
+      "titleEs": "Conecta tu router",
+      "descRu": "Подключение роутера Mi red.",
+      "flags": {
+        "routerLinked": false,
+        "localNet": "unknown"
+      }
+    },
+    {
+      "file": "net-0f.png",
+      "screenId": "net-0f",
+      "function": "site-mi-red",
+      "titleEs": "Protege tu router",
+      "descRu": "Защита административного пароля роутера.",
+      "flags": {
+        "routerLinked": false,
+        "localNet": "granted"
+      }
+    },
+    {
+      "file": "net-8.png",
+      "screenId": "net-8",
+      "function": "site-mi-red",
+      "titleEs": "Wi‑Fi casa",
+      "descRu": "Домашняя Wi‑Fi: имя сети и пароль.",
+      "preActions": [
+        {
+          "setup": "net-8-wifi"
+        }
+      ]
+    },
+    {
+      "file": "sh-faceid-open.png",
+      "screenId": "sh-faceid-open",
+      "function": "site-auth",
+      "titleEs": "Face ID al abrir",
+      "descRu": "Вход по Face ID при открытии.",
+      "flags": {
+        "session": true,
+        "faceid": true
+      }
+    },
+    {
+      "file": "net-9.png",
+      "screenId": "net-9",
+      "function": "site-mi-red",
+      "titleEs": "Red de invitados",
+      "descRu": "Гостевой Wi‑Fi."
+    },
+    {
+      "file": "net-12b.png",
+      "screenId": "net-12b",
+      "function": "site-mi-red",
+      "titleEs": "Tu operador firmado",
+      "descRu": "Оператор и договор."
+    },
+    {
+      "file": "net-7.png",
+      "screenId": "net-7",
+      "function": "site-mi-red",
+      "titleEs": "Historial y reinicio",
+      "descRu": "Управление роутером."
+    },
+    {
+      "file": "net-1e.png",
+      "screenId": "net-1e",
+      "function": "site-mi-red",
+      "titleEs": "Pausar internet",
+      "descRu": "Управление сетью: пауза интернета."
+    },
+    {
+      "file": "priv-login.png",
+      "screenId": "login",
+      "function": "privacidad",
+      "titleEs": "Entrar",
+      "descRu": "Вход по номеру телефона.",
+      "flags": {
+        "session": false,
+        "firstLogin": true
+      }
+    },
+    {
+      "file": "priv-privsched.png",
+      "screenId": "privsched",
+      "function": "privacidad",
+      "titleEs": "Eliminación programada",
+      "descRu": "Удаление учётных данных назначено, его ещё можно отменить."
+    },
+    {
+      "file": "priv-sh-deletecode.png",
+      "screenId": "sh-deletecode",
+      "function": "privacidad",
+      "titleEs": "Eliminar · código",
+      "descRu": "Код из SMS перед удалением данных аккаунта.",
+      "sanitizePlaceholders": true
+    },
+    {
+      "file": "priv-rst-sms.png",
+      "screenId": "rst-sms",
+      "function": "privacidad-red",
+      "titleEs": "Confirma que eres tú",
+      "descRu": "SMS-код перед сбросом домашней сети."
+    },
+    {
+      "file": "priv-rst-sms.png",
+      "screenId": "rst-entry",
+      "aliasOf": "rst-sms",
+      "function": "privacidad-red",
+      "titleEs": "Restablecer (acceso)",
+      "descRu": "Вход в сброс открывает подтверждение по SMS."
+    },
+    {
+      "file": "priv-rst-17m.png",
+      "screenId": "rst-17m",
+      "function": "privacidad-red",
+      "titleEs": "Añade primero un e-mail",
+      "descRu": "Перед сбросом нужен ещё один способ связи.",
+      "flags": {
+        "emailConfirmed": false,
+        "secondPhone": false,
+        "freshSms": true
+      }
+    },
+    {
+      "file": "priv-rst-17b.png",
+      "screenId": "rst-17b",
+      "function": "privacidad-red",
+      "titleEs": "Motivo",
+      "descRu": "Причина сброса домашней сети.",
+      "clicks": [
+        "input.c-o2"
+      ]
+    },
+    {
+      "file": "priv-rst-17d.png",
+      "screenId": "rst-17d",
+      "function": "privacidad-red",
+      "titleEs": "Sin derecho a cancelar",
+      "descRu": "Этот телефон не может отменить сброс."
+    },
+    {
+      "file": "priv-rst-17f.png",
+      "screenId": "rst-17f",
+      "function": "privacidad-red",
+      "titleEs": "Aviso sin derecho",
+      "descRu": "Уведомление о сбросе без кнопки отмены."
+    },
+    {
+      "file": "priv-rst-17g.png",
+      "screenId": "rst-17g",
+      "function": "privacidad-red",
+      "titleEs": "Avisos de resultado",
+      "descRu": "Итоги сброса: отмена, завершение, потеря доступа."
+    },
+    {
+      "file": "priv-rst-17i.png",
+      "screenId": "rst-17i",
+      "function": "privacidad-red",
+      "titleEs": "Aviso recibido",
+      "descRu": "Сигнал принят; этот телефон не отменяет сброс."
+    },
+    {
+      "file": "priv-rst-17j.png",
+      "screenId": "rst-17j",
+      "function": "privacidad-red",
+      "titleEs": "Restablecimiento en curso",
+      "descRu": "Сброс уже запрошен."
+    },
+    {
+      "file": "priv-rst-17l.png",
+      "screenId": "rst-17l",
+      "function": "privacidad-red",
+      "titleEs": "Restablecimiento cancelado",
+      "descRu": "Сброс отменён, сеть без изменений."
+    },
+    {
+      "file": "priv-rst-owner.png",
+      "screenId": "rst-owner",
+      "function": "privacidad-red",
+      "titleEs": "Restablecer: solo titular",
+      "descRu": "Сброс доступен только владельцу.",
+      "flags": {
+        "isOwner": false
+      }
+    },
+    {
+      "file": "priv-rst-sh-bio.png",
+      "screenId": "rst-sh-bio",
+      "function": "privacidad-red",
+      "titleEs": "Confirmar con Face ID",
+      "descRu": "Face ID, чтобы отменить сброс."
+    },
+    {
+      "file": "priv-del-16a0.png",
+      "screenId": "del-16a0",
+      "function": "privacidad-red",
+      "titleEs": "¿Añadir un e-mail antes?",
+      "descRu": "Почта для предупреждения об удалении данных сети.",
+      "flags": {
+        "emailConfirmed": false
+      }
+    },
+    {
+      "file": "priv-del-16b.png",
+      "screenId": "del-16b",
+      "function": "privacidad-red",
+      "titleEs": "Borrado programado",
+      "descRu": "Удаление данных сети назначено, отмена ещё открыта."
+    },
+    {
+      "file": "priv-del-16b2.png",
+      "screenId": "del-16b2",
+      "function": "privacidad-red",
+      "titleEs": "Borrado programado (sin derecho)",
+      "descRu": "Удаление назначено, с этого телефона его не отменить."
+    },
+    {
+      "file": "priv-del-16c.png",
+      "screenId": "del-16c",
+      "function": "privacidad-red",
+      "titleEs": "Borrado: información",
+      "descRu": "Сообщение о дате удаления данных сети."
+    },
+    {
+      "file": "priv-del-16e.png",
+      "screenId": "del-16e",
+      "function": "privacidad-red",
+      "titleEs": "Aviso 24 h (con derecho)",
+      "descRu": "Напоминание за сутки, отмена ещё возможна."
+    },
+    {
+      "file": "priv-del-16e2.png",
+      "screenId": "del-16e2",
+      "function": "privacidad-red",
+      "titleEs": "Aviso 24 h (sin derecho)",
+      "descRu": "Напоминание за сутки без права отмены с этого телефона."
+    },
+    {
+      "file": "priv-del-16f.png",
+      "screenId": "del-16f",
+      "function": "privacidad-red",
+      "titleEs": "Datos borrados",
+      "descRu": "Данные Mi red удалены."
+    },
+    {
+      "file": "priv-del-16h.png",
+      "screenId": "del-16h",
+      "function": "privacidad-red",
+      "titleEs": "Aviso recibido",
+      "descRu": "Сигнал принят; этот телефон не отменяет удаление."
+    },
+    {
+      "file": "priv-del-owner.png",
+      "screenId": "del-owner",
+      "function": "privacidad-red",
+      "titleEs": "Borrado: solo titular",
+      "descRu": "Удалить данные сети может только владелец.",
+      "flags": {
+        "isOwner": false
+      }
+    },
+    {
+      "file": "servicios-8-order-date.png",
+      "screenId": "order-date",
+      "function": "servicios",
+      "titleEs": "Fecha de instalación",
+      "descRu": "Выбор окна визита техника при заказе оптики."
+    },
+    {
+      "file": "servicios-9-sh-gb.png",
+      "screenId": "sh-gb",
+      "function": "servicios",
+      "titleEs": "Añadir datos",
+      "descRu": "Докупка разового пакета трафика с подтверждением Face ID."
+    },
+    {
+      "file": "facturas-1-billing.png",
+      "screenId": "billing",
+      "function": "factura",
+      "titleEs": "Facturas",
+      "descRu": "Список счетов, ближайший платёж и способ оплаты."
+    },
+    {
+      "file": "familia-3-qr-oculto.png",
+      "screenId": "fam-13a2",
+      "function": "familia",
+      "titleEs": "QR oculto",
+      "descRu": "Код приглашения скрыт, потому что экран записывают или делают снимок.",
+      "waitMs": 500
+    },
+    {
+      "file": "familia-5-anadir.png",
+      "screenId": "fam-13c",
+      "function": "familia",
+      "titleEs": "¿Añadir este teléfono?",
+      "descRu": "Владелец подтверждает, что новый телефон можно пустить в сеть."
+    },
+    {
+      "file": "familia-6-anadido.png",
+      "screenId": "fam-13d",
+      "function": "familia",
+      "titleEs": "Teléfono añadido",
+      "descRu": "Телефон принят в семейную сеть."
+    },
+    {
+      "file": "familia-7-no-coincide.png",
+      "screenId": "fam-13e",
+      "function": "familia",
+      "titleEs": "El código no coincide",
+      "descRu": "Код не сошёлся — приглашение отменено."
+    },
+    {
+      "file": "familia-8-invitacion-anulada.png",
+      "screenId": "fam-14b",
+      "function": "familia",
+      "titleEs": "Invitación anulada",
+      "descRu": "Шесть цифр не совпали, приглашение погашено."
+    },
+    {
+      "file": "familia-9-aviso.png",
+      "screenId": "fam-15",
+      "function": "familia",
+      "titleEs": "Aviso: teléfono añadido",
+      "descRu": "Уведомление владельцу: в доме появился новый телефон."
+    },
+    {
+      "file": "familia-10-quitar.png",
+      "screenId": "fam-15b",
+      "function": "familia",
+      "titleEs": "¿Quitar este teléfono?",
+      "descRu": "Подтверждение удаления телефона из семейной сети."
+    },
+    {
+      "file": "familia-11-quitado.png",
+      "screenId": "fam-15c",
+      "function": "familia",
+      "titleEs": "Teléfono quitado",
+      "descRu": "Телефон больше не в сети, ключ доступа сменён."
+    },
+    {
+      "file": "familia-12-lista.png",
+      "screenId": "fam-list",
+      "function": "familia",
+      "titleEs": "Familia",
+      "descRu": "Телефоны дома: владелец и добавленные, кнопка пригласить."
+    },
+    {
+      "file": "gestor-4-limite.png",
+      "screenId": "mgrlimit",
+      "function": "gestor",
+      "titleEs": "Límite del chat",
+      "descRu": "Сообщение слишком длинное: чат дошёл до лимита."
+    },
+    {
+      "file": "gestor-6-voz-denegada.png",
+      "screenId": "sh-voice-denied",
+      "function": "gestor",
+      "titleEs": "Dictado no disponible",
+      "descRu": "Микрофон или распознавание речи выключены — диктовка недоступна."
+    },
+    {
+      "file": "gestor-7-fuera-horario.png",
+      "screenId": "handoffoff",
+      "function": "gestor",
+      "titleEs": "Fuera de horario",
+      "descRu": "Сотрудник сейчас недоступен: можно оставить заявку.",
+      "flags": {
+        "humanHours": false
+      }
+    },
+    {
+      "file": "servicios-launch.png",
+      "screenId": "launch",
+      "function": "servicios",
+      "titleEs": "Primer arranque",
+      "descRu": "Заставка OrroFi до входа.",
+      "waitMs": 150,
+      "expectText": "OrroFi"
+    },
+    {
+      "file": "servicios-fiber.png",
+      "screenId": "fiber",
+      "function": "servicios",
+      "titleEs": "Fibra",
+      "descRu": "Тариф и статус домашней оптики."
+    },
+    {
+      "file": "servicios-order.png",
+      "screenId": "order",
+      "function": "servicios",
+      "titleEs": "Contratar",
+      "descRu": "Начало заказа: адрес-пример и выбранный тариф оптики."
+    },
+    {
+      "file": "servicios-order-sum.png",
+      "screenId": "order-sum",
+      "function": "servicios",
+      "titleEs": "Resumen del pedido",
+      "descRu": "Сводка заказа: адрес-пример, тариф и окно визита."
+    },
+    {
+      "file": "net-00.png",
+      "screenId": "net-00",
+      "function": "site-mi-red",
+      "titleEs": "Conectar con tu router",
+      "descRu": "Запрос доступа к роутеру в локальной сети дома.",
+      "expectText": "Conectar con tu router"
+    },
+    {
+      "file": "net-00.png",
+      "screenId": "net-entry",
+      "goto": "net-00",
+      "skipRender": true,
+      "function": "site-mi-red",
+      "titleEs": "Conectar con tu router",
+      "descRu": "Вход в Mi red ведёт к подключению роутера."
+    },
+    {
+      "file": "net-00b.png",
+      "screenId": "net-00b",
+      "function": "site-mi-red",
+      "titleEs": "OrroFi no puede ver tu red",
+      "descRu": "Нет доступа к локальной сети: где включить разрешение.",
+      "expectText": "no puede ver tu red"
+    },
+    {
+      "file": "net-00c.png",
+      "screenId": "net-00c",
+      "function": "site-mi-red",
+      "titleEs": "Mi red sin acceso a la red local",
+      "descRu": "Раздел открыт, доступ к локальной сети выключен.",
+      "flags": {
+        "localNet": "denied"
+      },
+      "expectText": "red local"
+    },
+    {
+      "file": "net-0b.png",
+      "screenId": "net-0b",
+      "function": "site-mi-red",
+      "titleEs": "Contraseña del router",
+      "descRu": "Ввод пароля администратора роутера.",
+      "fills": [
+        {
+          "selector": "input[type='password']",
+          "value": "Nx7k-demo"
+        }
+      ],
+      "expectText": "Contraseña de administrador"
+    },
+    {
+      "file": "net-0c.png",
+      "screenId": "net-0c",
+      "function": "site-mi-red",
+      "titleEs": "Contraseña incorrecta",
+      "descRu": "Пароль роутера не подошёл.",
+      "expectText": "Contraseña incorrecta"
+    },
+    {
+      "file": "net-0d.png",
+      "screenId": "net-0d",
+      "function": "site-mi-red",
+      "titleEs": "Router conectado",
+      "descRu": "Роутер ответил и подключение готово.",
+      "expectText": "Router conectado"
+    },
+    {
+      "file": "net-0g.png",
+      "screenId": "net-0g",
+      "function": "site-mi-red",
+      "titleEs": "Router protegido",
+      "descRu": "Пароль администратора роутера уже сменён.",
+      "expectText": "Todo listo"
+    },
+    {
+      "file": "net-0h.png",
+      "screenId": "net-0h",
+      "function": "site-mi-red",
+      "titleEs": "Refuerzo opcional",
+      "descRu": "Необязательные шаги WPS и WPA3.",
+      "expectText": "Refuerzo opcional"
+    },
+    {
+      "file": "net-sh-bio.png",
+      "screenId": "net-sh-bio",
+      "function": "site-mi-red",
+      "titleEs": "Confirma con Face ID",
+      "descRu": "Подтверждение Face ID перед показом пароля Wi‑Fi.",
+      "preActions": [
+        {
+          "setup": "net-sh-bio-sheet"
+        }
+      ],
+      "expectText": "Face ID"
+    },
+    {
+      "file": "net-1b.png",
+      "screenId": "net-1b",
+      "function": "site-mi-red",
+      "titleEs": "Mirando tu red",
+      "descRu": "Сеть ещё собирается.",
+      "waitMs": 250,
+      "expectText": "mirando tu red"
+    },
+    {
+      "file": "net-1d.png",
+      "screenId": "net-1d",
+      "function": "site-mi-red",
+      "titleEs": "Fuera de casa",
+      "descRu": "Домашняя сеть недоступна вне дома.",
+      "flags": {
+        "atHome": false
+      },
+      "expectText": "fuera de casa"
+    },
+    {
+      "file": "net-12.png",
+      "screenId": "net-12",
+      "function": "site-mi-red",
+      "titleEs": "Tu operador",
+      "descRu": "Согласие связать Mi red с оператором.",
+      "sanitizePlaceholders": true,
+      "fills": [
+        {
+          "selector": "input[data-gate]",
+          "check": true
+        }
+      ],
+      "scrollToText": "Tu firma",
+      "scrollPadding": 160,
+      "expectText": "Tu operador"
+    },
+    {
+      "file": "net-4b.png",
+      "screenId": "net-4b",
+      "function": "site-mi-red",
+      "titleEs": "Mejorando",
+      "descRu": "Идёт попытка улучшить канал Wi‑Fi.",
+      "waitMs": 400,
+      "expectText": "Mejorando"
+    },
+    {
+      "file": "net-4c.png",
+      "screenId": "net-4c",
+      "function": "site-mi-red",
+      "titleEs": "Resultado",
+      "descRu": "Результат улучшения канала.",
+      "expectText": "9"
+    },
+    {
+      "file": "net-4d.png",
+      "screenId": "net-4d",
+      "function": "site-mi-red",
+      "titleEs": "Fuera de casa",
+      "descRu": "Диагностику нельзя запустить вне дома.",
+      "flags": {
+        "atHome": false
+      },
+      "expectText": "cuando vuelvas"
+    },
+    {
+      "file": "net-5.png",
+      "screenId": "net-5",
+      "function": "site-mi-red",
+      "titleEs": "Canal y vecinos",
+      "descRu": "Канал Wi‑Fi и соседские сети.",
+      "expectText": "Canal y vecinos"
+    },
+    {
+      "file": "net-7-confirm.png",
+      "screenId": "net-7-confirm",
+      "function": "site-mi-red",
+      "titleEs": "Confirmar reinicio",
+      "descRu": "Подтверждение перезапуска роутера.",
+      "expectText": "Reiniciar el router"
+    },
+    {
+      "file": "net-3.png",
+      "screenId": "net-3",
+      "function": "site-mi-red",
+      "titleEs": "Aviso en bloqueo",
+      "descRu": "Уведомление о новом устройстве до блокировки.",
+      "expectText": "Nuevo dispositivo"
+    },
+    {
+      "file": "net-3b.png",
+      "screenId": "net-3b",
+      "function": "site-mi-red",
+      "titleEs": "Nuevo dispositivo",
+      "descRu": "В сети появилось незнакомое устройство.",
+      "expectText": "Dispositivo desconocido"
     }
   ],
   "skipped": [
     {
-      "screenId": "privacy",
-      "function": "export-datos",
-      "reason": "Внизу экрана виден [EMAIL PRIVACIDAD]."
-    },
-    {
       "screenId": "net-9b",
       "function": "export-datos",
-      "reason": "Действие «Descargar» — только toast; отдельный экран не открывается."
+      "reason": "Кадр снят: обещание копии ключа на сервере. Экран не публикуем."
     },
     {
-      "screenId": "order",
-      "function": "servicios",
-      "reason": "Экран «Contratar» содержит TRIS-плейсхолдеры; для визита используются install/sh-cita."
+      "screenId": "net-6",
+      "function": "site-mi-red",
+      "reason": "removed by Security: server-side settings copy; files deleted on the branch, do not restore"
+    },
+    {
+      "screenId": "net-sh-delcopy",
+      "function": "site-mi-red",
+      "reason": "removed by Security: delete of server-side key copy; do not restore"
     }
   ]
 }

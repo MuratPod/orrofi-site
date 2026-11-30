@@ -1,0 +1,13 @@
+# GitHub Pages: публикуем только статический сайт-визитку.
+theme: null
+exclude:
+  - showcase
+  - scripts
+  - scripts/data/screens.md
+  - assets/screens/index.md
+  - assets/screens-v2/README.md
+  - tools
+  - .github
+  - .htmlvalidate.json
+  - .gitignore
+  - README.md
